@@ -19,7 +19,7 @@
 // ---- OPTIONS ----
 const currency = "USD"
 const AMOUNT_DIVISOR = 100 // Actual stores amounts in cents; set to 1 if numbers look 100x too small
-const defaultCategories = ["Groceries", "Dining Out", "Gas"]
+const defaultCategories = []
 const refreshMinutes = 60
 // -----------------
 
