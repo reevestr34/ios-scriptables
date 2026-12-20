@@ -6,9 +6,12 @@
 // Leave the parameter empty to use defaultCategories below.
 
 // ---- CONFIG ----
-const apiBaseUrl = "https://docker.your-tailnet.ts.net" // your HTTPS actual-http-api URL, no trailing slash
-const syncId = "YOUR_SYNC_ID"                          // Actual → Settings → Advanced → Sync ID
-const apiKey = "YOUR_API_KEY"                          // the API_KEY you set on actual-http-api
+// const apiBaseUrl = "https://docker.your-tailnet.ts.net"
+// const syncId = "YOUR_SYNC_ID"
+// const apiKey = "YOUR_API_KEY"
+const apiBaseUrl = Keychain.get("actual-apiBaseUrl") // your HTTPS actual-http-api URL, no trailing slash
+const syncId = Keychain.get("actual-syncId") // Actual → Settings → Advanced → Sync ID
+const apiKey = Keychain.get("actual-apiKey") // the API_KEY you set on actual-http-api
 const currency = "USD"
 const AMOUNT_DIVISOR = 100                             // Actual stores amounts in cents; set to 1 if numbers look 100x too small
 const defaultCategories = ["Groceries", "Dining Out", "Gas", "Fun Money"]
