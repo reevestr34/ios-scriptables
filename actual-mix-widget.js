@@ -198,15 +198,13 @@ async function setupConnection() {
       { placeholder: "Bridge URL, e.g. http://100.x.x.x:5007", value: kget(K.url) },
       { placeholder: "Sync ID", value: kget(K.sync) },
       { placeholder: "Bridge API key", value: kget(K.key) },
-      { placeholder: "GitHub token (only for a private repo)", value: kget(K.gh) },
     ],
     ["Save"]
   )
   if (r.index === -1) return false
-  const [url, sync, key, gh] = r.values.map(s => s.trim())
+  const [url, sync, key] = r.values.map(s => s.trim())
   if (!url || !sync || !key) return false
   Keychain.set(K.url, url); Keychain.set(K.sync, sync); Keychain.set(K.key, key)
-  if (gh) Keychain.set(K.gh, gh); else if (Keychain.contains(K.gh)) Keychain.remove(K.gh)
   return true
 }
 
@@ -291,15 +289,13 @@ async function previewMenu() {
 
 async function selfUpdate() {
   const req = new Request(UPDATE_URL)
-  if (kget(K.gh)) req.headers = { Authorization: "token " + kget(K.gh) }
   let code
   try { code = await req.loadString() } catch (e) {
     await ask("Update failed", String(e.message || e), [], ["OK"]); return
   }
   const status = req.response && req.response.statusCode
   if (status !== 200 || !code.includes("Script.setWidget") || !code.includes("UPDATE_URL")) {
-    const hint = status === 404 ? "\n\nIf the repo is private, add a GitHub token under Connection settings." : ""
-    await ask("Update failed", `GitHub returned ${status || "nothing usable"}.${hint}`, [], ["OK"]); return
+    await ask("Update failed", `GitHub returned ${status || "nothing usable"}.`, [], ["OK"]); return
   }
   let fm = FileManager.iCloud()
   try { fm.writeString(module.filename, code) } catch (e) {
